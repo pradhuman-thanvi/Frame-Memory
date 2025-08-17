@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aditya & Sudha Wedding Photo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet"> <!-- Luxurious font -->
+  <style>
+    /* General Reset and Body Styling */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;  /* Elegant font for a wedding feel */
+      background-color: #F7F0F9;  /* Light pastel pink background */
+      color: #333;  /* Dark text for readability */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      color: #9B59B6; /* Soft purple color */
+      text-align: center;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      font-family: 'Cinzel', serif; /* Luxurious cursive font for the heading */
+      letter-spacing: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      background-color: #ffffff; /* White background for the container */
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      border: 2px solid #F39C12; /* Gold border for a wedding feel */
+    }
+
+    button {
+      background-color: #F39C12;  /* Elegant gold button */
+      color: white;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 50px;  /* Rounded buttons for a soft look */
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease-in-out;
+      margin-top: 20px;
+      width: 100%;
+      box-sizing: border-box;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #E67E22;  /* Darker gold on hover */
+      transform: scale(1.05);  /* Slightly increase button size for hover effect */
+    }
+
+    button:focus {
+      outline: none;
+    }
+
+    .capture-btn {
+      background-color: #9B59B6;  /* Soft purple button */
+      color: white;
+      font-size: 1.3rem;
+      padding: 18px 35px;
+      margin-top: 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      width: 100%;
+      box-sizing: border-box;
+      transition: background-color 0.3s ease, transform 0.2s ease-in-out;
+    }
+
+    .capture-btn:hover {
+      background-color: #8E44AD;  /* Darker purple for hover */
+      transform: scale(1.05);  /* Slight hover animation */
+    }
+
+    .download-btn {
+      background-color: #9B59B6;  /* Same purple as capture button */
+      color: white;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 100%;
+    }
+
+    .download-btn:hover {
+      background-color: #8E44AD;
+      transform: scale(1.05);
+    }
+
+    .loading-indicator {
+      color: #F39C12;  /* Soft gold */
+      font-size: 1.5rem;
+      margin-top: 20px;
+      font-weight: bold;
+      display: none;
+    }
+
+    /* A subtle background for the container */
+    .container {
+      background: #fff url('https://www.transparenttextures.com/patterns/diamond-squares.png') repeat;
+    }
+
+    #captured-photo {
+      max-width: 100%; /* Ensures the image fits within the container */
+      height: auto;
+      display: block;
+      margin-top: 20px;
+      border-radius: 12px;
+    }
+
+    .compliment-message {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #9B59B6; /* Soft purple color */
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      button {
+        font-size: 1rem;
+      }
+
+      .container {
+        width: 100%;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Aditya Weds Sudha</h1> <!-- Luxurious wedding heading -->
+  
+  <div class="container">
+    <!-- Hidden file input for photo capture -->
+    <input type="file" id="photo-input" accept="image/*" capture="camera" style="display: none;" />
+    
+    <!-- Button to trigger photo input -->
+    <button class="capture-btn" id="capture">Click Photo</button>
+
+    <!-- Loading message to show during image processing -->
+    <div class="loading-indicator" id="loading-indicator">Processing your photo...</div>
+
+    <!-- Display the captured image after processing -->
+    <img id="captured-photo" style="display: none;" />
+
+    <!-- Download link for the processed photo -->
+    <a id="download" href="#" download="wedding_photo.png">
+      <button class="download-btn">Download Photo</button>
+    </a>
+
+    <!-- Compliment message that will be shown after every refresh -->
+    <div id="compliment" class="compliment-message"></div>
+  </div>
+
+  <script>
+    // Get DOM elements
+    const captureButton = document.getElementById('capture');
+    const photoInput = document.getElementById('photo-input');
+    const capturedPhoto = document.getElementById('captured-photo');
+    const downloadLink = document.getElementById('download');
+    const loadingIndicator = document.getElementById('loading-indicator');
+    const complimentMessage = document.getElementById('compliment');
+
+    const compliments = [
+    "Aap toh bilkul chhavi ho, jordar dikh rahe ho! 😎",
+  "Waah, aapki khoobsurti ne sabko deewana bana diya! 😍",
+  "Aapka muskaan sabko apne jaadu mein baandh lega! ✨",
+  "Aapke chehre par jo chamak hai, wo dekhne layak hai! 🌟",
+  "Aap toh bilkul shaandar, mazedaar aur zabardast lag rahe ho! 💖"
+    ];
+
+    // Function to display a random compliment
+    function displayCompliment() {
+      const randomCompliment = compliments[Math.floor(Math.random() * compliments.length)];
+      complimentMessage.textContent = randomCompliment;
+    }
+
+    // Call this function to show a compliment after page refresh
+    displayCompliment();
+
+    // Event to trigger the file input (system camera app)
+    captureButton.addEventListener('click', () => {
+      photoInput.click(); // Open the system camera app
+    });
+
+    // When the user selects a photo
+    photoInput.addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const photoDataUrl = e.target.result;  // Captured photo data
+          
+          // Show loading indicator while processing
+          loadingIndicator.style.display = 'block';
+          
+          // Load the photo
+          const img = new Image();
+          img.onload = function() {
+            // Define maximum width and height (1920x1080 for HD quality)
+            const maxWidth = 1920;
+            const maxHeight = 1080;
+
+            let width = img.width;
+            let height = img.height;
+
+            // Scale the image proportionally to fit within HD resolution
+            if (width > maxWidth || height > maxHeight) {
+              const widthRatio = maxWidth / width;
+              const heightRatio = maxHeight / height;
+              const scaleRatio = Math.min(widthRatio, heightRatio);
+
+              width = width * scaleRatio;
+              height = height * scaleRatio;
+            }
+
+            // Create a canvas to resize the image
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = width;
+            canvas.height = height;
+
+            // Draw the resized image onto the canvas
+            ctx.drawImage(img, 0, 0, width, height);
+
+            // Load the frame image
+            const frameImage = new Image();
+            frameImage.onload = function() {
+              // Draw the frame on top of the resized photo
+              ctx.drawImage(frameImage, 0, 0, width, height);
+
+              // Generate the final image with frame
+              const finalDataUrl = canvas.toDataURL('image/png');
+              
+              // Display the final image with the frame
+              capturedPhoto.src = finalDataUrl;
+              capturedPhoto.style.display = 'block';
+              
+              // Set the download link to the final image
+              downloadLink.href = finalDataUrl;
+              
+              // Hide loading indicator
+              loadingIndicator.style.display = 'none';
+            };
+
+            frameImage.src = 'frame.png';  // Path to your frame image
+          };
+          
+          img.src = photoDataUrl;  // Load the captured photo
+        };
+        reader.readAsDataURL(file); // Read the selected file as Data URL
+      }
+    });
+  </script>
+</body>
+</html>
